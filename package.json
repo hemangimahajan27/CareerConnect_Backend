@@ -1,0 +1,35 @@
+{
+  "name": "careerconnect-api",
+  "version": "20.0.0",
+  "description": "CareerConnect API - Final project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "test:api": "node tests/api.test.js",
+    "verify-db": "node scripts/verify-db.js",
+    "make-token": "node scripts/make-token.js",
+    "test:resilience": "node tests/resilience.test.js",
+    "indexes": "node scripts/create-indexes.js",
+    "explain": "node scripts/explain-queries.js",
+    "check:git": "node scripts/check-git-security.js",
+    "test:all": "node tests/resilience.test.js && node tests/api.test.js",
+    "create-admin": "node scripts/create-admin.js",
+    "migrate:statuses": "node scripts/migrate-statuses.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.8.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.0"
+  }
+}

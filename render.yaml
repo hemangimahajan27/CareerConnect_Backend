@@ -1,0 +1,22 @@
+# Render Blueprint for the API. Secrets (sync: false) are entered in the Render dashboard, never in this file.
+services:
+  - type: web
+    name: careerconnect-api
+    runtime: node
+    rootDir: careerconnect-api
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 1h
